@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}Attendance – {{ ev.name }}{% endblock %}
+{% block body %}<section class="block"><div class="wrap"><p><a href="{{ url_for('attendance_home') }}">← All events</a></p>
+<h2>{{ ev.name }}</h2><p class="meta">{{ ev.event_date }} · {{ ev.start_time }}–{{ ev.end_time }} · {{ ev.location }}</p>
+<div class="panel-2">
+<div class="card qrbox"><h3>Check-in QR code</h3>
+{% if qr_ok %}<img src="{{ url_for('event_qr', eid=ev.id) }}" alt="QR code volunteers scan to mark attendance">
+<p class="meta">Display this at the venue. Volunteers scan it with their phone camera, log in and confirm. It only works on {{ ev.event_date }}.</p>
+<button class="btn ghost sm noprint" onclick="window.print()">Print QR</button>
+{% else %}<div class="flash warn">QR library missing. Run <code>pip install qrcode[pil]</code> and restart the app.</div>{% endif %}</div>
+<div><h3>Registered volunteers</h3>
+{% if people %}<div class="tablewrap"><table><tr><th>Volunteer</th><th>Phone</th><th>Status</th><th></th></tr>
+{% for p in people %}<tr><td>{{ p.username }}</td><td>{{ p.phone }}</td><td>{% if p.method %}<span class="tag">Present ({{ 'QR' if p.method == 'qr' else 'manual' }})</span>{% else %}<span class="tag red">Not marked</span>{% endif %}</td>
+<td><form class="inline" method="post" action="{{ url_for('attendance_toggle', eid=ev.id, uid=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost sm">{{ 'Undo' if p.method else 'Mark present' }}</button></form></td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty"><b>No registrations yet.</b>Volunteers who scan the QR code are added automatically.</div>{% endif %}</div>
+</div></div></section>{% endblock %}

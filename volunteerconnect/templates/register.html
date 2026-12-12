@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Volunteer sign up{% endblock %}
+{% block body %}<div class="wrap"><div class="auth"><div class="card">
+<h2>Create a volunteer account</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+ <div class="field"><label for="u">Username</label><input id="u" name="username" required minlength="3" value="{{ f.get('username','') }}" autocomplete="username"></div>
+ <div class="field"><label for="e">Email</label><input id="e" type="email" name="email" required value="{{ f.get('email','') }}" autocomplete="email"></div>
+ <div class="field"><label for="p">Phone number</label><input id="p" type="tel" name="phone" required value="{{ f.get('phone','') }}" autocomplete="tel"></div>
+ <div class="field"><label for="s">Skills (optional)</label><input id="s" name="skills" value="{{ f.get('skills','') }}" placeholder="e.g. teaching, first aid, cooking"><div class="hint">Separate with commas. We use these to suggest matching events.</div></div>
+ <div class="field"><label for="pw">Password</label><input id="pw" type="password" name="password" required minlength="6" autocomplete="new-password"></div>
+ <button class="btn">Create account</button>
+</form>
+<p class="meta" style="margin-top:16px">Already registered? <a href="{{ url_for('login') }}">Log in</a>. Running an NGO? <a href="{{ url_for('register_ngo') }}">Register it here</a>.</p>
+</div></div></div>{% endblock %}

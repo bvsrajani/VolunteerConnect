@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}My profile{% endblock %}
+{% block body %}<div class="wrap"><div class="auth"><div class="card">
+<h2>My profile</h2><p class="meta">Username: <b>{{ user.username }}</b> · {{ 'NGO organizer' if user.role == 'admin' else 'Volunteer' }}{% if my_ngo %} · {{ my_ngo.name }}{% endif %}</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+ <div class="field"><label for="e">Email</label><input id="e" type="email" name="email" required value="{{ user.email }}"></div>
+ <div class="field"><label for="p">Phone number</label><input id="p" type="tel" name="phone" required value="{{ user.phone }}"></div>
+ <div class="field"><label for="c">City</label><input id="c" name="city" value="{{ user.city or '' }}"></div>
+ {% if user.role == 'volunteer' %}<div class="field"><label for="s">Skills</label><input id="s" name="skills" value="{{ user.skills or '' }}" placeholder="teaching, first aid, cooking"><div class="hint">Comma separated. Used for event suggestions.</div></div>{% endif %}
+ <button class="btn">Save changes</button>
+</form></div></div></div>{% endblock %}

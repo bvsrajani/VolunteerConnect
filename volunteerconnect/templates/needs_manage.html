@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Our needs{% endblock %}
+{% block body %}<section class="block"><div class="wrap"><div class="panel-2">
+<div class="card"><h2>Post a need</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+ <div class="field"><label for="c">Type of need</label><select id="c" name="category">{% for t in NEED_TYPES %}<option>{{ t }}</option>{% endfor %}</select></div>
+ <div class="field"><label for="d">What do you need?</label><textarea id="d" name="details" rows="3" required></textarea></div>
+ <div class="field"><label for="q">Amount (optional)</label><input id="q" name="quantity" placeholder="e.g. 50 kg rice, ₹20,000"></div>
+ <button class="btn">Publish need</button></form></div>
+<div><h2>Your posted needs</h2>
+{% if needs %}{% for d in needs %}<article class="card" style="margin-bottom:14px"><span class="tag {{ 'red' if d.category == 'Medical assistance' else 'sun' }}">{{ d.category }}</span><span class="tag">{{ d.status }}</span>
+<h3>{{ d.details }}</h3>{% if d.quantity %}<p class="meta">{{ d.quantity }}</p>{% endif %}
+<div class="row-actions">
+<form class="inline" method="post" action="{{ url_for('need_action', nid=d.id, action='open' if d.status == 'fulfilled' else 'fulfilled') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost sm">{{ 'Reopen' if d.status == 'fulfilled' else 'Mark fulfilled' }}</button></form>
+<form class="inline" method="post" action="{{ url_for('need_action', nid=d.id, action='delete') }}" onsubmit="return confirm('Delete this need?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn danger sm">Delete</button></form></div></article>
+{% endfor %}{% else %}<div class="empty"><b>Nothing posted.</b>Open needs appear on the public Needs board.</div>{% endif %}</div>
+</div></div></section>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Check in{% endblock %}
+{% block body %}<div class="wrap"><div class="auth"><div class="card bigstatus">
+{% if state == 'confirm' %}<div class="dot warn">?</div><h2>{{ ev.name }}</h2><p class="meta">{{ ev.ngo }} · {{ ev.start_time }}–{{ ev.end_time }} · {{ ev.location }}</p>
+ <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn sun">Mark me present</button></form>
+{% elif state == 'done' %}<div class="dot">✓</div><h2>You are checked in</h2><p>Thank you for volunteering with {{ ev.ngo }} at {{ ev.name }}.</p><a class="btn" href="{{ url_for('dashboard') }}">Go to my dashboard</a>
+{% elif state == 'already' %}<div class="dot">✓</div><h2>Already checked in</h2><p>Your attendance for {{ ev.name }} is recorded.</p><a class="btn" href="{{ url_for('dashboard') }}">Go to my dashboard</a>
+{% elif state == 'wrong_day' %}<div class="dot bad">!</div><h2>Check-in is closed</h2><p>{{ ev.name }} takes place on {{ ev.event_date }}. Check-in works only on that day.</p>
+{% else %}<div class="dot bad">!</div><h2>Volunteer accounts only</h2><p>Organizers mark attendance from the Attendance page.</p>{% endif %}
+</div></div></div>{% endblock %}

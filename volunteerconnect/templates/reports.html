@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% from '_m.html' import impact with context %}{% block title %}Reports{% endblock %}
+{% block body %}<section class="block"><div class="wrap">
+<div class="head"><h2>Monthly activity report</h2>
+ <form method="get" class="row-actions" style="margin:0"><input type="month" name="month" value="{{ month }}" aria-label="Month" style="width:auto"><button class="btn sm">Show</button>
+ <a class="btn ghost sm" href="{{ url_for('reports', month=month, csv=1) }}">Download CSV</a><button type="button" class="btn ghost sm noprint" onclick="window.print()">Print</button></form></div>
+<div class="panel-2" style="margin-bottom:28px">{{ impact(s, my_ngo.name + " · " + month, "Totals for this month", true) }}
+ <div class="chartbox"><canvas id="c1" aria-label="Attendance per event"></canvas></div></div>
+<h3>Events in {{ month }}</h3>
+{% if evs %}<div class="tablewrap"><table><tr><th>Event</th><th>Date</th><th class="num">Registered</th><th class="num">Attended</th><th class="num">Hours each</th></tr>
+{% for e in evs %}<tr><td>{{ e.name }}</td><td>{{ e.event_date }}</td><td class="num">{{ e.regs }}</td><td class="num">{{ e.att }}</td><td class="num">{{ e.hrs }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty"><b>No events this month.</b>Pick another month or create an event.</div>{% endif %}
+<h3 style="margin-top:28px">Volunteer activity</h3>
+{% if vols %}<div class="panel-2"><div class="tablewrap"><table><tr><th>Volunteer</th><th class="num">Events</th><th class="num">Hours</th></tr>
+{% for v in vols %}<tr><td>{{ v.username }}</td><td class="num">{{ v.events }}</td><td class="num">{{ v.hours }}</td></tr>{% endfor %}</table></div>
+<div class="chartbox"><canvas id="c2" aria-label="Hours per volunteer"></canvas></div></div>
+{% else %}<div class="empty"><b>No attendance recorded this month.</b></div>{% endif %}
+</div></section>{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const evs = {{ evs|map(attribute='name')|list|tojson }}, reg = {{ evs|map(attribute='regs')|list|tojson }}, att = {{ evs|map(attribute='att')|list|tojson }};
+const vn = {{ vols|map(attribute='username')|list|tojson }}, vh = {{ vols|map(attribute='hours')|list|tojson }};
+if (window.Chart) {
+  if (evs.length) new Chart(document.getElementById('c1'), {type:'bar', data:{labels:evs, datasets:[
+    {label:'Registered', data:reg, backgroundColor:'#9FCFBF'}, {label:'Attended', data:att, backgroundColor:'#14594A'}]},
+    options:{responsive:true, plugins:{title:{display:true,text:'Registered vs attended'}}, scales:{y:{beginAtZero:true, ticks:{precision:0}}}}});
+  const c2 = document.getElementById('c2');
+  if (c2 && vn.length) new Chart(c2, {type:'bar', data:{labels:vn, datasets:[{label:'Hours', data:vh, backgroundColor:'#F2A22C'}]},
+    options:{indexAxis:'y', responsive:true, plugins:{legend:{display:false}, title:{display:true,text:'Volunteering hours'}}}});
+}
+</script>{% endblock %}

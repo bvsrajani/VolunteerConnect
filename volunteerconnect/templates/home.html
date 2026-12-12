@@ -1,0 +1,41 @@
+{% extends 'base.html' %}{% from '_m.html' import impact, need_card with context %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Every volunteer hour, counted and thanked.</h1>
+    <p>VolunteerConnect gives NGOs one place to register volunteers, plan events, take attendance with a QR code and report on the work done. Volunteers get one place to find causes, sign up and keep their record.</p>
+    <div class="cta">
+      <a class="btn sun" href="{{ url_for('register') }}">Join as a volunteer</a>
+      <a class="btn ghost" href="{{ url_for('register_ngo') }}">Register your NGO</a>
+    </div>
+  </div>
+  {{ impact(s, "Impact on VolunteerConnect", "All NGOs, live from the database") }}
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Create an account</h3><p>Volunteers sign up with a username, email and phone number.</p></li>
+    <li><h3>Find an event</h3><p>Browse upcoming events from every NGO and register for the ones you can attend.</p></li>
+    <li><h3>Scan to check in</h3><p>At the event, scan the NGO's QR code with your phone camera. Attendance is recorded.</p></li>
+    <li><h3>Get your record</h3><p>Hours and events add up on your dashboard, and you can download a certificate.</p></li>
+  </ol>
+</div></section>
+
+<section class="block tint"><div class="wrap">
+  <div class="head"><h2>NGOs on the platform</h2><a class="btn ghost sm" href="{{ url_for('ngos') }}">See all NGOs</a></div>
+  {% if ngos %}<div class="cards">{% for n in ngos %}
+    <article class="card"><h3><a href="{{ url_for('ngo_page', nid=n.id) }}">{{ n.name }}</a></h3>
+      <p class="meta">{{ n.cause or 'Cause not specified' }}{% if n.city %} · {{ n.city }}{% endif %}</p>
+      <span class="tag">{{ n.vols }} volunteers</span><span class="tag sun">{{ n.upcoming }} upcoming events</span></article>
+  {% endfor %}</div>
+  {% else %}<div class="empty"><b>No NGO has registered yet.</b>Be the first: <a href="{{ url_for('register_ngo') }}">register your NGO</a> and start organising events.</div>{% endif %}
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><h2>What NGOs need right now</h2><a class="btn ghost sm" href="{{ url_for('needs_board') }}">Open needs board</a></div>
+  {% if needs %}<div class="cards">{% for d in needs %}{{ need_card(d) }}{% endfor %}</div>
+  {% else %}<div class="empty"><b>No open needs yet.</b>NGOs can post requests for food and groceries, funds or medical assistance from their dashboard.</div>{% endif %}
+</div></section>
+{% endblock %}

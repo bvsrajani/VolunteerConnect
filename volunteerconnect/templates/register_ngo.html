@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Register your NGO{% endblock %}
+{% block body %}<div class="wrap"><div class="auth" style="max-width:680px"><div class="card">
+<h2>Register your NGO</h2>
+<p class="meta">You become the organizer of this NGO and can create events, mark attendance and publish needs.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+ <div class="grid2">
+ <div class="field"><label for="n">NGO name</label><input id="n" name="ngo_name" required value="{{ f.get('ngo_name','') }}"></div>
+ <div class="field"><label for="c">Cause / focus</label><input id="c" name="cause" value="{{ f.get('cause','') }}" placeholder="e.g. education, hunger relief"></div>
+ <div class="field"><label for="ci">City</label><input id="ci" name="city" value="{{ f.get('city','') }}"></div>
+ <div class="field"><label for="u">Organizer username</label><input id="u" name="username" required minlength="3" value="{{ f.get('username','') }}"></div>
+ <div class="field"><label for="e">Email</label><input id="e" type="email" name="email" required value="{{ f.get('email','') }}"><div class="hint">Shown publicly as the NGO's contact.</div></div>
+ <div class="field"><label for="p">Phone number</label><input id="p" type="tel" name="phone" required value="{{ f.get('phone','') }}"></div>
+ </div>
+ <div class="field"><label for="d">About the NGO</label><textarea id="d" name="description" rows="3">{{ f.get('description','') }}</textarea></div>
+ <div class="field"><label for="pw">Password</label><input id="pw" type="password" name="password" required minlength="6" autocomplete="new-password"></div>
+ <button class="btn">Register NGO</button>
+</form></div></div></div>{% endblock %}

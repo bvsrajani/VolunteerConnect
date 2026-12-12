@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% from '_m.html' import need_card with context %}{% block title %}Needs board{% endblock %}
+{% block body %}<section class="block"><div class="wrap">
+<div class="head"><h2>Needs board</h2>
+ <div class="row-actions" style="margin:0"><a class="btn sm {{ '' if not cat else 'ghost' }}" href="{{ url_for('needs_board') }}">All</a>
+ {% for t in NEED_TYPES %}<a class="btn sm {{ '' if cat == t else 'ghost' }}" href="{{ url_for('needs_board', category=t) }}">{{ t }}</a>{% endfor %}</div></div>
+<p>These are requests posted by NGOs. Contact the NGO directly to help.</p>
+{% if needs %}<div class="cards">{% for d in needs %}{{ need_card(d) }}{% endfor %}</div>
+{% else %}<div class="empty"><b>Nothing posted here yet.</b>NGOs publish needs from their dashboard.</div>{% endif %}
+</div></section>{% endblock %}

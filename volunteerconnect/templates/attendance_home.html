@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Attendance{% endblock %}
+{% block body %}<section class="block"><div class="wrap"><h2>Attendance</h2><p>Choose an event to show its QR code or mark volunteers present.</p>
+{% if events %}<div class="tablewrap"><table><tr><th>Event</th><th>Date</th><th class="num">Registered</th><th class="num">Present</th><th></th></tr>
+{% for e in events %}<tr><td>{{ e.name }}</td><td>{{ e.event_date }}</td><td class="num">{{ e.regs }}</td><td class="num">{{ e.att }}</td><td><a class="btn sm" href="{{ url_for('attendance_event', eid=e.id) }}">Open</a></td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty"><b>No events yet.</b><a href="{{ url_for('events_manage') }}">Create an event</a> first.</div>{% endif %}
+</div></section>{% endblock %}

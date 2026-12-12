@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}NGOs{% endblock %}
+{% block body %}<section class="block"><div class="wrap">
+<div class="head"><h2>NGOs on VolunteerConnect</h2><a class="btn ghost sm" href="{{ url_for('register_ngo') }}">Register your NGO</a></div>
+{% if ngos %}<div class="cards">{% for n in ngos %}
+ <article class="card"><h3><a href="{{ url_for('ngo_page', nid=n.id) }}">{{ n.name }}</a></h3>
+ <p class="meta">{{ n.cause or 'Cause not specified' }}{% if n.city %} · {{ n.city }}{% endif %}</p>
+ {% if n.description %}<p>{{ n.description[:160] }}{% if n.description|length > 160 %}…{% endif %}</p>{% endif %}
+ <span class="tag">{{ n.vols }} volunteers</span><span class="tag sun">{{ n.upcoming }} upcoming events</span>{% if n.open_needs %}<span class="tag red">{{ n.open_needs }} open needs</span>{% endif %}</article>
+{% endfor %}</div>{% else %}<div class="empty"><b>No NGOs yet.</b>Register your NGO to appear here.</div>{% endif %}
+</div></section>{% endblock %}

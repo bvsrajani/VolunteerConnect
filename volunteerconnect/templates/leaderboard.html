@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Leaderboard{% endblock %}
+{% block body %}<section class="block"><div class="wrap">
+<div class="head"><h2>Most active volunteers</h2>
+<form method="get"><select name="ngo" onchange="this.form.submit()" aria-label="Filter by NGO"><option value="">All NGOs</option>
+{% for n in all_ngos %}<option value="{{ n.id }}" {{ 'selected' if nid == n.id }}>{{ n.name }}</option>{% endfor %}</select></form></div>
+{% if rows %}<div class="tablewrap"><table><tr><th>Rank</th><th>Volunteer</th><th class="num">Events attended</th><th class="num">Hours</th></tr>
+{% for r in rows %}<tr><td>{{ loop.index }}</td><td>{{ r.username }}</td><td class="num">{{ r.events }}</td><td class="num">{{ r.hours }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty"><b>No attendance recorded yet.</b>The leaderboard fills in as volunteers check in to events.</div>{% endif %}
+</div></section>{% endblock %}

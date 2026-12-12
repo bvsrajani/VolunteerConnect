@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Certificate{% endblock %}
+{% block body %}<div class="wrap"><div class="cert">
+<h1>Certificate of Volunteering</h1><p>This certifies that</p><div class="who">{{ user.username }}</div>
+<p>volunteered at <b>{{ r.name }}</b> on {{ r.event_date }} ({{ r.start_time }}–{{ r.end_time }}, {{ r.hrs }} hours) organised by</p>
+<h2>{{ r.ngo }}</h2><p class="meta">Issued through VolunteerConnect from recorded attendance.</p></div>
+<p class="noprint" style="text-align:center"><button class="btn" onclick="window.print()">Print or save as PDF</button></p></div>{% endblock %}

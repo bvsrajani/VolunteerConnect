@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% from '_m.html' import impact with context %}{% block title %}Organizer dashboard{% endblock %}
+{% block body %}
+<section class="block"><div class="wrap"><div class="panel-2">
+ <div><h2>{{ my_ngo.name }}</h2><p class="meta">Organizer dashboard</p>
+  <div class="row-actions"><a class="btn" href="{{ url_for('events_manage') }}">Create an event</a><a class="btn ghost" href="{{ url_for('attendance_home') }}">Take attendance</a>
+  <a class="btn ghost" href="{{ url_for('needs_manage') }}">Post a need ({{ open_needs }} open)</a><a class="btn ghost" href="{{ url_for('reports') }}">Monthly report</a></div></div>
+ {{ impact(s, my_ngo.name, "Your NGO's totals", true) }}
+</div></div></section>
+<section class="block tint"><div class="wrap"><h2>Recent events</h2>
+{% if events %}<div class="tablewrap"><table><tr><th>Event</th><th>Date</th><th class="num">Registered</th><th class="num">Attended</th></tr>
+{% for e in events %}<tr><td>{{ e.name }}</td><td>{{ e.event_date }}</td><td class="num">{{ e.regs }}</td><td class="num">{{ e.att }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty"><b>No events yet.</b>Create your first event to start collecting registrations.</div>{% endif %}</div></section>
+<section class="block"><div class="wrap"><h2>Registered volunteers</h2>
+{% if vols %}<div class="tablewrap"><table><tr><th>Username</th><th>Email</th><th>Phone</th><th>Skills</th><th>City</th></tr>
+{% for v in vols %}<tr><td>{{ v.username }}</td><td>{{ v.email }}</td><td>{{ v.phone }}</td><td>{{ v.skills or '–' }}</td><td>{{ v.city or '–' }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty"><b>No volunteers have joined yet.</b>Volunteers appear here when they join your NGO or register for one of your events.</div>{% endif %}</div></section>
+{% endblock %}

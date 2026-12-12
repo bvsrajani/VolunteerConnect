@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Log in{% endblock %}
+{% block body %}<div class="wrap"><div class="auth"><div class="card">
+<h2>Log in</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+ <div class="field"><label for="i">Username or email</label><input id="i" name="identity" required autocomplete="username"></div>
+ <div class="field"><label for="pw">Password</label><input id="pw" type="password" name="password" required autocomplete="current-password"></div>
+ <button class="btn">Log in</button>
+</form>
+<p class="meta" style="margin-top:16px">New here? <a href="{{ url_for('register') }}">Join as a volunteer</a> or <a href="{{ url_for('register_ngo') }}">register your NGO</a>.</p>
+</div></div></div>{% endblock %}

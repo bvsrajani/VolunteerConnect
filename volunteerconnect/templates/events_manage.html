@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}Manage events{% endblock %}
+{% block body %}<section class="block"><div class="wrap"><div class="panel-2">
+<div class="card"><h2>Create an event</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+ <div class="field"><label for="n">Event name</label><input id="n" name="name" required></div>
+ <div class="grid3"><div class="field"><label for="d">Date</label><input id="d" type="date" name="event_date" min="{{ today }}" required></div>
+ <div class="field"><label for="s">Start time</label><input id="s" type="time" name="start_time" required></div>
+ <div class="field"><label for="t">End time</label><input id="t" type="time" name="end_time" required></div></div>
+ <div class="field"><label for="l">Location</label><input id="l" name="location" required></div>
+ <div class="field"><label for="de">Description</label><textarea id="de" name="description" rows="3"></textarea></div>
+ <div class="field"><label for="sk">Skills needed (optional)</label><input id="sk" name="skills_needed" placeholder="teaching, first aid"><div class="hint">Volunteers with matching skills get this event suggested.</div></div>
+ <button class="btn">Create event</button></form></div>
+<div><h2>Your events</h2>
+{% if events %}{% for e in events %}<article class="card" style="margin-bottom:14px"><h3>{{ e.name }}</h3>
+ <p class="meta">{{ e.event_date }} · {{ e.start_time }}–{{ e.end_time }} · {{ e.location }}</p>
+ <span class="tag">{{ e.regs }} registered</span><span class="tag sun">{{ e.att }} attended</span>
+ <div class="row-actions"><a class="btn ghost sm" href="{{ url_for('attendance_event', eid=e.id) }}">Attendance &amp; QR</a>
+ <form class="inline" method="post" action="{{ url_for('event_notify', eid=e.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost sm">Email volunteers</button></form>
+ <form class="inline" method="post" action="{{ url_for('event_delete', eid=e.id) }}" onsubmit="return confirm('Delete this event and its attendance records?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn danger sm">Delete</button></form></div></article>
+{% endfor %}{% else %}<div class="empty"><b>No events yet.</b>Use the form to create your first one.</div>{% endif %}</div>
+</div></div></section>{% endblock %}

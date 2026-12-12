@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% from '_m.html' import impact, event_card, need_card with context %}{% block title %}{{ n.name }}{% endblock %}
+{% block body %}<section class="block"><div class="wrap">
+<div class="panel-2">
+ <div><h1 style="font-size:2.4rem">{{ n.name }}</h1>
+  <p class="meta">{{ n.cause or 'Cause not specified' }}{% if n.city %} · {{ n.city }}{% endif %}</p>
+  {% if n.description %}<p>{{ n.description }}</p>{% endif %}
+  {% if n.contact_email %}<p>Contact: <a href="mailto:{{ n.contact_email }}">{{ n.contact_email }}</a></p>{% endif %}
+  {% if user and user.role == 'volunteer' %}
+    {% if joined %}<span class="tag">You are a member</span>{% else %}
+    <form method="post" action="{{ url_for('join_ngo', nid=n.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Join this NGO</button></form>{% endif %}
+  {% elif not user %}<a class="btn" href="{{ url_for('login', next=request.path) }}">Log in to join</a>{% endif %}
+ </div>
+ {{ impact(s, n.name, "Totals for this NGO", true) }}
+</div></div></section>
+<section class="block tint"><div class="wrap"><h2>Upcoming events</h2>
+{% if events %}<div class="cards">{% for e in events %}{{ event_card(e, user, false) }}{% endfor %}</div>
+{% else %}<div class="empty"><b>No upcoming events.</b>Check back soon.</div>{% endif %}</div></section>
+<section class="block"><div class="wrap"><h2>Open needs</h2>
+{% if needs %}<div class="cards">{% for d in needs %}{{ need_card(d) }}{% endfor %}</div>
+{% else %}<div class="empty"><b>No open needs right now.</b></div>{% endif %}</div></section>
+{% endblock %}

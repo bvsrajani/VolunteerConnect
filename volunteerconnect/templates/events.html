@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from '_m.html' import event_card with context %}{% block title %}Upcoming events{% endblock %}
+{% block body %}<section class="block"><div class="wrap">
+<div class="head"><h2>Upcoming events</h2>
+<form method="get"><select name="ngo" onchange="this.form.submit()" aria-label="Filter by NGO"><option value="">All NGOs</option>
+{% for n in all_ngos %}<option value="{{ n.id }}" {{ 'selected' if nid == n.id }}>{{ n.name }}</option>{% endfor %}</select></form></div>
+{% if events %}<div class="cards">{% for e in events %}{{ event_card(e, user) }}{% endfor %}</div>
+{% else %}<div class="empty"><b>No upcoming events.</b>NGO organizers can add events from their dashboard.</div>{% endif %}
+</div></section>{% endblock %}

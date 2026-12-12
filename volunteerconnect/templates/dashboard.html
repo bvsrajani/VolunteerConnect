@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% from '_m.html' import impact, event_card with context %}{% block title %}My dashboard{% endblock %}
+{% block body %}
+<section class="block"><div class="wrap">
+ <div class="panel-2">
+  <div><h2>Hello, {{ user.username }}</h2>
+   <p class="meta">Your volunteering record across all NGOs.</p>
+   {% if not user.skills %}<div class="flash warn" style="margin-top:0">Add your skills in <a href="{{ url_for('profile') }}">your profile</a> to get event suggestions.</div>{% endif %}
+   <h3 style="margin-top:20px">NGOs you belong to</h3>
+   {% for n in joined %}<a class="tag" href="{{ url_for('ngo_page', nid=n.id) }}">{{ n.name }}</a>{% else %}<p class="meta">None yet. Register for an event or <a href="{{ url_for('ngos') }}">browse NGOs</a>.</p>{% endfor %}
+  </div>
+  <div class="impact flat"><div class="impact-head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#14594A"/><path d="M32 49C20 41 14 34.5 14 27.5 14 22 18 18 23 18c4 0 7.500 2.300 9 5.500C33.500 20.300 37 18 41 18c5 0 9 4 9 9.500C50 34.500 44 41 32 49z" fill="#fff"/><circle cx="32" cy="31" r="5" fill="#F2A22C"/></svg><div><b>Your impact</b><span>From recorded attendance</span></div></div>
+   <dl><div><dt>Events attended</dt><dd>{{ history|length }}</dd></div><div><dt>Volunteering hours</dt><dd>{{ hours }}</dd></div><div><dt>NGOs joined</dt><dd>{{ joined|length }}</dd></div><div><dt>Upcoming registered</dt><dd>{{ upcoming|selectattr('reg')|list|length }}</dd></div></dl></div>
+ </div>
+</div></section>
+
+{% if suggested %}<section class="block tint"><div class="wrap"><h2>Matched to your skills</h2>
+ <div class="cards">{% for c, e in suggested %}{{ event_card(e, user) }}{% endfor %}</div></div></section>{% endif %}
+
+<section class="block"><div class="wrap"><h2>Upcoming events</h2>
+{% if upcoming %}<div class="cards">{% for e in upcoming %}{{ event_card(e, user) }}{% endfor %}</div>
+{% else %}<div class="empty"><b>No upcoming events.</b>NGOs have not scheduled any yet.</div>{% endif %}</div></section>
+
+<section class="block tint"><div class="wrap"><h2>My attendance history</h2>
+{% if history %}<div class="tablewrap"><table><tr><th>Event</th><th>NGO</th><th>Date</th><th>Checked in by</th><th class="num">Hours</th><th></th></tr>
+{% for h in history %}<tr><td>{{ h.name }}</td><td>{{ h.ngo }}</td><td>{{ h.event_date }}</td><td>{{ 'QR scan' if h.method == 'qr' else 'Organizer' }}</td><td class="num">{{ h.hrs }}</td>
+<td><a class="btn ghost sm" href="{{ url_for('certificate', eid=h.id) }}" target="_blank">Certificate</a></td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty"><b>No attendance yet.</b>Scan the QR code at an event to record your first one.</div>{% endif %}</div></section>
+{% endblock %}
